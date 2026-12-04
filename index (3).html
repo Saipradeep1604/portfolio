@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+        content="Analog and digital IC design portfolio of Saipradeep Reddy Kotapati, an electrical and computer engineering graduate student at Oregon State University.">
+  <title>Saipradeep Reddy Kotapati | IC Design Portfolio</title>
+
+  <style>
+    /* Colors and typography */
+    :root {
+      --paper: #f5f5f2;
+      --ink: #1d2835;
+      --navy: #12263c;
+      --accent: #23506d;
+      --muted: #515d68;
+      --line: #bdc6cc;
+      --figure: #e6edf1;
+      --highlight: #fcb77f;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 Arial, sans-serif;
+    }
+
+    a { color: inherit; text-underline-offset: 0.22em; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    a:focus-visible, summary:focus-visible {
+      outline: 3px solid #df792f;
+      outline-offset: 4px;
+    }
+
+    h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
+    h1, h2, h3 { line-height: 1.12; letter-spacing: -0.035em; }
+    h1 { font-size: clamp(2.7rem, 4.2vw, 4.8rem); }
+    h2 { font-size: clamp(2rem, 3.2vw, 3.3rem); }
+    h3 { font-size: clamp(1.5rem, 2.1vw, 2.15rem); }
+    p, dd, figcaption { max-width: 68ch; }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+    }
+
+    .skip:focus {
+      top: 1rem;
+      left: 1rem;
+      z-index: 2;
+      padding: 0.4rem 0.8rem;
+      background: white;
+    }
+
+    /* Profile and page layout */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(270px, 32%) minmax(0, 1fr);
+      max-width: 1600px;
+      min-height: 100vh;
+      margin: auto;
+    }
+
+    .sidebar {
+      padding: clamp(2rem, 4vw, 4rem);
+      background: var(--navy);
+      color: #f8fafc;
+    }
+
+    .profile { position: sticky; top: 3rem; }
+
+    .specialty, .project-meta {
+      font: 600 0.85rem/1.55 monospace;
+    }
+
+    .specialty { margin-bottom: 1rem; color: var(--highlight); }
+    .project-meta { color: var(--muted); }
+    .intro { margin: 1.25rem 0; color: #e0e8ef; }
+
+    .links, nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 1.2rem;
+    }
+
+    .links a, nav a { padding-block: 0.25rem; }
+
+    .content {
+      min-width: 0;
+      padding: 0 clamp(1.25rem, 4.5vw, 4.5rem);
+    }
+
+    nav {
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    main > section { padding-top: 2.75rem; }
+
+    /* About Me and Skills */
+    .greeting {
+      margin: 1rem 0 1.25rem;
+      font-size: 1.15rem;
+    }
+
+    .info-list { margin-top: 1rem; }
+
+    .info-list > div {
+      display: grid;
+      grid-template-columns: 10rem minmax(0, 1fr);
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    dt { color: var(--accent); font-weight: 700; }
+
+    /* Project summaries and expandable content */
+    .project {
+      margin-top: 1.3rem;
+      padding: 1.6rem 0 0.4rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .project h3 { margin: 0.4rem 0 0.75rem; }
+    .project details { margin-top: 0.7rem; }
+
+    .project summary {
+      width: fit-content;
+      padding: 0.35rem 0;
+      color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .less { display: none; }
+    details[open] > summary .more { display: none; }
+    details[open] > summary .less { display: inline; }
+
+    .project h4 {
+      margin: 1.25rem 0 0.3rem;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* Images, figures, and measurements */
+    figure {
+      margin: 1.2rem 0;
+      padding: clamp(0.75rem, 2vw, 1.2rem);
+      background: var(--figure);
+      border-left: 3px solid #416783;
+    }
+
+    figure img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      margin-inline: auto;
+    }
+
+    figcaption {
+      margin-top: 0.8rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    figcaption strong { display: block; margin-bottom: 0.2rem; }
+
+    .table-wrap { overflow-x: auto; margin: 0.75rem 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 0.5rem;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { color: var(--accent); }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: 4rem minmax(0, 1fr) 5rem;
+      gap: 0.7rem;
+      align-items: center;
+      margin: 0.6rem 0;
+    }
+
+    .bar { display: block; height: 0.8rem; background: #416783; }
+
+    footer {
+      margin-top: 2.5rem;
+      padding: 1.5rem 0 2.25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    footer h2 { margin-bottom: 0.65rem; font-size: 1.5rem; }
+
+    @media (max-width: 800px) {
+      .layout { display: block; }
+      .sidebar { padding: 2rem 6%; }
+      .profile { position: static; }
+      .content { padding: 0 6%; }
+      main > section { padding-top: 2rem; }
+    }
+
+    @media (max-width: 600px) {
+      .info-list > div { grid-template-columns: 1fr; gap: 0.25rem; }
+      .chart-row { grid-template-columns: 3.5rem 1fr 4.8rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <div class="layout">
+    <header class="sidebar">
+      <div class="profile">
+        <p class="specialty">Analog &amp; mixed-signal IC design</p>
+        <h1>Saipradeep Reddy Kotapati</h1>
+
+        <p class="intro">
+          I’m an electrical and computer engineering graduate student at
+          Oregon State University. I enjoy tracing a circuit’s behavior
+          back to the choices I made in the schematic.
+        </p>
+
+        <div class="links">
+          <a id="resume-link" href="Saipradeep_Reddy_Kotapati_Resume.pdf"
+             download="Saipradeep_Reddy_Kotapati_Resume.pdf">Download Resume </a>
+          <a href="https://www.linkedin.com/in/kotapati-saipradeep-reddy-67b0a8237/">
+            LinkedIn
+          </a>
+          <a href="mailto:kotapats@oregonstate.edu">Email me</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav aria-label="Portfolio sections">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <main id="main">
+        <!-- About Me -->
+        <section id="about" aria-labelledby="about-title">
+          <h2 id="about-title">About me</h2>
+          <p class="greeting">
+            Hello, I’m Saipradeep Reddy Kotapati. 
+          </p>
+
+          <dl class="info-list">
+            <div>
+              <dt>Education</dt>
+              <dd>
+                I’m pursuing a Master of Engineering in Electrical and Computer Engineering at Oregon State University, 
+                where I focus on analog and mixed-signal IC design. I earned my bachelor’s degree in Electronics and Communication 
+                Engineering from CMR College of Engineering and Technology in Hyderabad, India.
+              </dd>
+            </div>
+            <div>
+              <dt>Design interests</dt>
+              <dd>
+                I’m interested in how the behavior of a single transistor
+                affects an entire circuit. One question I enjoy working
+                through is how to increase speed when the power budget
+                stays the same.
+              </dd>
+            </div>
+            <div>
+              <dt>Career goal</dt>
+              <dd>
+                My goal is to become an analog and mixed-signal IC design
+                engineer. I’m looking for a team where I can contribute to
+                circuit design, learn from experienced engineers, and get
+                better at explaining the tradeoffs behind a design decision.
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Projects in chronological order -->
+        <section id="projects" aria-labelledby="projects-title">
+          <h2 id="projects-title">Circuit projects</h2>
+
+          <article class="project">
+            <p class="project-meta">Fall 2025 · Cadence Virtuoso</p>
+            <h3>Two-stage CMOS amplifier</h3>
+            <p>
+              Small electrical signals, such as those produced by microphones and
+              sensors, often need to be amplified before other circuits can use them.
+              For this project, I designed a two-stage operational amplifier (op-amp)
+              using 180 nm CMOS technology in Cadence Virtuoso. The circuit uses two
+              amplification stages to increase the strength of a weak voltage signal,
+              along with a compensation technique to help maintain stability when
+              feedback is applied. In simulation, the amplifier achieved a DC gain of
+              60.71 dB, equivalent to approximately 1,085 times voltage amplification
+              for small signals at low frequencies. It also achieved a unity-gain
+              frequency of 15.90 MHz and a phase margin of 112.1°, measurements that
+              help describe its frequency response and stability. This project helped
+              me understand how amplification, operating speed, and stability must be
+              considered together when designing analog circuits.
+            </p>
+
+            <details>
+              <summary>
+                <span class="more">Read more</span><span class="less">Read less</span>
+                <span class="sr-only"> about the two-stage CMOS amplifier</span>
+              </summary>
+
+              <h4>Design question</h4>
+              <p>
+                I wanted to understand how much voltage gain the amplifier
+                could provide while retaining enough phase margin for use
+                in feedback. I used two gain stages and Miller compensation
+                to shape the frequency response.
+              </p>
+
+              <h4>How I evaluated it</h4>
+              <p>
+                In Virtuoso, I ran DC sweeps to examine the input common-mode
+                range and output swing. I then used AC analysis to read the
+                low-frequency gain, locate the frequency where the gain
+                magnitude fell to one, and measure phase margin at that point.
+              </p>
+
+              <div class="table-wrap">
+                <table aria-label="Two-stage amplifier simulation results">
+                  <thead>
+                    <tr>
+                      <th scope="col">Measurement</th>
+                      <th scope="col">Result</th>
+                      <th scope="col">What I used it for</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>DC gain</td><td>60.71 dB</td>
+                      <td>Small-signal amplification at low frequency</td>
+                    </tr>
+                    <tr>
+                      <td>Unity-gain frequency</td><td>15.90 MHz</td>
+                      <td>Location of the gain crossover</td>
+                    </tr>
+                    <tr>
+                      <td>Phase margin</td><td>112.1°</td>
+                      <td>Stability margin at that crossover</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>What I learned</h4>
+              <p>
+                A gain of 60.71 dB corresponds to about 1,085 V/V for a
+                small input signal. The phase measurement answered a
+                different question about feedback stability. Reading both
+                results gave me a more complete picture of the design.
+              </p>
+            </details>
+          </article>
+
+          <article class="project">
+            <p class="project-meta">Winter 2026 · Verilog HDL</p>
+            <h3>4-bit and 8-bit serial multipliers</h3>
+            <p>
+              Multiplication is a basic operation in digital systems, including
+              processors, calculators, and signal-processing devices. In this project,
+              I developed two digital circuits using Verilog, a hardware description
+              language, to multiply unsigned binary numbers. The 4-bit design produces
+              an 8-bit product, while the 8-bit design produces a 16-bit product.
+              Unlike circuits that transfer all bits simultaneously, these designs
+              receive and transmit data one bit at a time, reducing the number of data
+              connections needed at the expense of additional clock cycles. I designed
+              the control logic to coordinate input collection, multiplication, and
+              output transmission in the correct order. I also used Cadence Xcelium,
+              Genus, and Innovus to explore the design process from functional
+              simulation and logic synthesis to physical implementation. This project
+              gave me practical experience in translating a mathematical operation into
+              digital hardware and understanding the tradeoff between data connections
+              and processing time.
+            </p>
+
+            <details>
+              <summary>
+                <span class="more">Read more</span><span class="less">Read less</span>
+                <span class="sr-only"> about the serial multipliers</span>
+              </summary>
+
+              <h4>How data moves through the circuit</h4>
+              <p>
+                In the 4-bit version, two four-bit operands enter through a
+                single pin. A serial-in, parallel-out register collects
+                the bits so that the multiplier can operate on complete
+                values. A parallel-in, serial-out register then shifts the
+                eight-bit product onto the output pin.
+              </p>
+
+              <figure>
+                <img src="serial-multiplier.png" loading="lazy"
+                     alt="Block diagram showing the input register, multiplication stage, and output register.">
+                <figcaption>
+                  <strong>Figure 1. Serial multiplier data path</strong>
+                  The input register assembles the operands on the left.
+                  The arithmetic stage computes their product, and the output
+                  register sends that product out one bit per clock cycle.
+                </figcaption>
+              </figure>
+
+              <h4>Control and verification</h4>
+              <p>
+                A Moore finite-state machine coordinates the sequence after
+                the start signal. Keeping control separate from the registers
+                helped me follow when the circuit was collecting data,
+                performing the operation, and signaling completion. I used
+                Xcelium for RTL simulation and Genus for logic synthesis.
+              </p>
+
+              <h4>Physical and gate-level views</h4>
+              <p>
+                Figures 2 and 3 show two stages of the design process.
+                The 4-bit layout shows where the physical connections run.
+                The 8-bit schematic shows which synthesized cells connect
+                to one another.
+              </p>
+
+              <figure>
+                <img src="4-bit-innovus-routing.png" loading="lazy"
+                     alt="Innovus layout with horizontal and vertical metal routes in the 4-bit multiplier core.">
+                <figcaption>
+                  <strong>Figure 2. Final routing of the 4-bit multiplier</strong>
+                  The colored traces are metal routes between placed cells.
+                  This Innovus view shows how the logical connections in
+                  the 4-bit design were implemented in the layout.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <img src="8-bit-genus-gates.png" loading="lazy"
+                     alt="Genus schematic showing connected logic cells in the synthesized 8-bit multiplier.">
+                <figcaption>
+                  <strong>Figure 3. Gate-level view of the 8-bit multiplier</strong>
+                  The symbols are logic cells, and the lines represent
+                  their connections. I used this view to inspect how Genus
+                  mapped my 8-bit Verilog design into gates.
+                </figcaption>
+              </figure>
+            </details>
+          </article>
+
+          <article class="project">
+            <p class="project-meta">Spring 2026 · Cadence Virtuoso</p>
+            <h3>Amplifier verification across process corners</h3>
+            <p>
+              Electronic circuits do not always behave exactly as intended because
+              small variations naturally occur during semiconductor manufacturing.
+              These variations can cause transistors to operate faster or slower than
+              expected, even when the same circuit design is used. In this project, I
+              investigated how an operational amplifier responds to these differences
+              by simulating slow, typical, and fast transistor models, commonly known
+              as process corners. I compared amplification, frequency response, settled
+              output voltage, and noise behavior. The open-loop DC gain varied by only
+              0.21 dB across the three models, but the unity-gain frequency increased
+              from 5.16 MHz to 7.30 MHz between the slow and fast cases, a change of
+              about 41%. These results showed that a circuit can maintain nearly the
+              same amplification while its frequency response changes considerably.
+              This study helped me understand why engineers must test circuits under
+              different manufacturing conditions before considering a design ready for
+              fabrication.
+            </p>
+
+            <details>
+              <summary>
+                <span class="more">Read more</span><span class="less">Read less</span>
+                <span class="sr-only"> about the process-corner study</span>
+              </summary>
+
+              <h4>Test setup</h4>
+              <p>
+                I created a reusable op-amp symbol in Virtuoso and connected
+                it in a capacitive-feedback test circuit. I used AC analysis
+                to measure open-loop gain and unity-gain frequency, then
+                transient simulations to find the settled output of the
+                feedback circuit.
+              </p>
+
+              <figure>
+                <img src="amplifier-feedback.png" loading="lazy"
+                     alt="Virtuoso schematic of the op-amp connected in its capacitive-feedback test circuit.">
+                <figcaption>
+                  <strong>Figure 4. Closed-loop amplifier test circuit</strong>
+                  The schematic shows the feedback connection around the
+                  op-amp. Using the same test configuration across corners
+                  let me compare how the settled output changed with the
+                  transistor models.
+                </figcaption>
+              </figure>
+
+              <h4>Frequency response</h4>
+              <figure>
+                <div class="chart-row">
+                  <span>Slow</span>
+                  <span class="bar" style="width:64.5%" aria-hidden="true"></span>
+                  <span>5.16 MHz</span>
+                </div>
+                <div class="chart-row">
+                  <span>Typical</span>
+                  <span class="bar" style="width:73.75%" aria-hidden="true"></span>
+                  <span>5.90 MHz</span>
+                </div>
+                <div class="chart-row">
+                  <span>Fast</span>
+                  <span class="bar" style="width:91.25%" aria-hidden="true"></span>
+                  <span>7.30 MHz</span>
+                </div>
+                <figcaption>
+                  <strong>Figure 5. Unity-gain frequency across process corners</strong>
+                  The bars show the frequency where the open-loop gain
+                  magnitude reaches one. The fast model reached 7.30 MHz,
+                  compared with 5.16 MHz for the slow model.
+                </figcaption>
+              </figure>
+
+              <h4>Gain, settling, and noise</h4>
+              <div class="table-wrap">
+                <table aria-label="Amplifier results across process corners">
+                  <thead>
+                    <tr>
+                      <th scope="col">Process corner</th>
+                      <th scope="col">Open-loop DC gain</th>
+                      <th scope="col">Settled output</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Slow</td><td>34.46 dB</td><td>613.5 mV</td></tr>
+                    <tr><td>Typical</td><td>34.31 dB</td><td>655.966 mV</td></tr>
+                    <tr><td>Fast</td><td>34.25 dB</td><td>700.83 mV</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                The settled output shifted by about 87 mV between the slow
+                and fast corners. A separate noise simulation gave
+                261.3 µV of integrated output noise. Together, the results
+                showed why a gain check alone would miss important changes
+                in circuit behavior.
+              </p>
+            </details>
+          </article>
+
+          <article class="project">
+            <p class="project-meta">Fall 2026 · Cadence Virtuoso </p>
+            <h3>4-bit CMOS arithmetic logic unit</h3>
+            <p>
+              An arithmetic logic unit (ALU) is a fundamental building block of a
+              processor, responsible for performing calculations and logical decisions
+              on binary data. In this project, I designed a 4-bit ALU at the individual
+              transistor level using 180 nm CMOS technology in Cadence Virtuoso. The
+              circuit accepts two four-bit binary numbers, each represented by four
+              zeros or ones, and uses a three-bit instruction to select the required
+              operation. The arithmetic and logic blocks carry out operations such as
+              addition and bitwise AND, while a multiplexer acts as a digital selector
+              that directs the requested result to the output. An overflow indicator
+              helps identify arithmetic results that exceed the available output range.
+              Rather than relying only on prebuilt digital components, I worked with
+              individual transistors and logic gates to understand how basic electronic
+              switches can be combined to perform computation. This project helped me
+              connect the physical behavior of transistors with the mathematical and
+              logical operations performed inside digital processors.
+            </p>
+
+            <details>
+              <summary>
+                <span class="more">Read more</span><span class="less">Read less</span>
+                <span class="sr-only"> about the 4-bit CMOS ALU</span>
+              </summary>
+
+              <h4>From individual gates to one output</h4>
+              <p>
+                I built the arithmetic and logic blocks from CMOS gates
+                in Virtuoso. A multiplexer routes the selected result to
+                the four-bit output. A separate overflow flag indicates
+                when an arithmetic result exceeds the range the output
+                can represent.
+              </p>
+
+              <h4>How the instruction changes the result</h4>
+              <p>
+                With A = <code>0011</code> and B = <code>0001</code>, I can
+                illustrate the selection logic by holding both operands
+                fixed and changing only the instruction.
+              </p>
+
+              <div class="table-wrap">
+                <table aria-label="Example ALU instructions and expected outputs">
+                  <thead>
+                    <tr>
+                      <th scope="col">Instruction</th>
+                      <th scope="col">Operation</th>
+                      <th scope="col">Expected output</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>010</code></td>
+                      <td>Bitwise AND</td>
+                      <td><code>0001</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>101</code></td>
+                      <td>Addition</td>
+                      <td><code>0100</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                In the AND case, only the least significant bit is high
+                in both operands. In the addition case, the low-order bits
+                generate a carry, producing four. This example separates
+                the role of the operation blocks from the role of the
+                multiplexer that selects their output.
+              </p>
+            </details>
+          </article>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">Technical skills</h2>
+          <dl class="info-list">
+            <div>
+              <dt>Analog IC design</dt>
+              <dd>
+                Transistor-level simulation, Miller compensation, feedback
+                stability, frequency response, noise analysis, and
+                process-corner characterization in Cadence Virtuoso.
+              </dd>
+            </div>
+            <div>
+              <dt>Digital design</dt>
+              <dd>
+                Verilog RTL, finite-state machines, arithmetic circuits,
+                and functional verification. Xcelium for simulation,
+                Genus for synthesis, and Innovus for placement and routing.
+              </dd>
+            </div>
+            <div>
+              <dt>Programming and tools</dt>
+              <dd>Python, Embedded C, MATLAB, LTspice, and Xilinx Vivado.</dd>
+            </div>
+            <div>
+              <dt>Lab instruments</dt>
+              <dd>Oscilloscopes and spectrum analyzers.</dd>
+            </div>
+          </dl>
+        </section>
+      </main>
+
+      <footer id="contact">
+        <h2>Contact</h2>
+        <div class="links">
+          <a href="mailto:kotapats@oregonstate.edu">kotapats@oregonstate.edu</a>
+          <a href="https://www.linkedin.com/in/kotapati-saipradeep-reddy-67b0a8237/">
+            LinkedIn profile
+          </a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    /*
+      The normal asset paths above work when the PNGs and PDF are next
+      to index.html. The earlier portfolio commit also contained embedded
+      copies. If an asset is missing, try that copy once.
+    */
+    (() => {
+      const originalPage =
+        "https://raw.githubusercontent.com/Saipradeep1604/portfolio/69c435c/index.html";
+
+      const images = Array.from(document.querySelectorAll("figure img"));
+      const resume = document.getElementById("resume-link");
+      let backup;
+
+      function loadBackup() {
+        if (!backup) {
+          backup = fetch(originalPage)
+            .then(response => {
+              if (!response.ok) throw new Error("Backup unavailable");
+              return response.text();
+            })
+            .then(source => {
+              const doc = new DOMParser().parseFromString(source, "text/html");
+              return {
+                images: Array.from(doc.querySelectorAll("figure img"))
+                  .map(image => image.getAttribute("src")),
+                pdf: doc.querySelector('a[href^="data:application/pdf;base64,"]')
+                  ?.getAttribute("href")
+              };
+            })
+            .catch(() => null);
+        }
+        return backup;
+      }
+
+      images.forEach((image, index) => {
+        async function recoverImage() {
+          const assets = await loadBackup();
+          const source = assets?.images[index];
+          if (source?.startsWith("data:image/png;base64,")) {
+            image.src = source;
+          }
+        }
+
+        if (image.complete && image.naturalWidth === 0) {
+          recoverImage();
+        } else {
+          image.addEventListener("error", recoverImage, { once: true });
+        }
+      });
+
+      // Only request the historical PDF when the local PDF is unavailable.
+      async function checkResume() {
+        if (!["http:", "https:"].includes(location.protocol)) return;
+
+        try {
+          const response = await fetch(resume.href, { method: "HEAD" });
+          const type = response.headers.get("content-type") || "";
+          if (response.ok && !type.includes("text/html")) return;
+        } catch {
+          // Try the embedded backup below.
+        }
+
+        const assets = await loadBackup();
+        if (assets?.pdf) resume.href = assets.pdf;
+      }
+
+      checkResume();
+    })();
+  </script>
+</body>
+</html>
